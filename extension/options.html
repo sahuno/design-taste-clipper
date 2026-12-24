@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Taste Clipper — Setup</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <div>
+      <h1>Design Taste Clipper Setup</h1>
+      <p class="sub">Pick your Obsidian vault folder once. Everything stays 100% local on your computer.</p>
+    </div>
+    <button type="button" class="icon-btn" id="theme-toggle" title="Switch to dark theme" aria-label="Switch theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+      </svg>
+    </button>
+  </header>
+
+  <section class="pending-banner" id="pending-banner" hidden>
+    <div>
+      <strong>Finish your pending save</strong>
+      <p id="pending-desc">Chrome asked to re-confirm folder access after restarting. Click once below to allow access and finish saving.</p>
+    </div>
+    <button type="button" class="primary-btn" id="finish-pending-btn">Allow &amp; Save Now</button>
+  </section>
+
+  <section class="card">
+    <h2>1. Obsidian vault folder (required)</h2>
+    <p class="desc">Choose your Obsidian vault folder (or any folder inside it). The first save automatically creates <code>Design Gallery.base</code> so your saved screenshots open as a visual card gallery using Obsidian's built-in Bases view.</p>
+
+    <div class="picker-row">
+      <button type="button" class="primary-btn" id="pick-vault-btn">Choose Obsidian folder…</button>
+      <span class="status-pill" id="vault-status">Not chosen yet</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="subfolder-input">Designs subfolder inside chosen folder</label>
+        <input type="text" id="subfolder-input" placeholder="e.g. notes/designs or leave blank">
+        <span class="help">Leave blank if you picked your designs folder directly.</span>
+      </div>
+      <div class="field">
+        <label for="vault-name-input">Obsidian vault name (for "Open in Obsidian")</label>
+        <input type="text" id="vault-name-input" placeholder="Auto-filled from folder name">
+        <span class="help">Exact vault name shown in Obsidian's vault switcher.</span>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button type="button" class="secondary-btn" id="init-gallery-btn">Create Design Gallery.base now</button>
+      <span class="inline-msg" id="gallery-msg"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. AI coding agent taste folder (optional)</h2>
+    <p class="desc">If you use Claude Code, Cursor, Codex, or Antigravity, you can also maintain a Markdown summary table (<code>admired-designs.md</code> and <code>disliked-designs.md</code>) so your agents read your visual taste before designing pages or slides. Leave unset to keep those tables right beside your Obsidian notes instead.</p>
+
+    <div class="picker-row">
+      <button type="button" class="secondary-btn" id="pick-agent-btn">Choose separate agent folder…</button>
+      <button type="button" class="ghost-btn" id="clear-agent-btn" hidden>Clear</button>
+      <span class="status-pill" id="agent-status">Using Obsidian designs folder</span>
+    </div>
+
+    <label class="check-row">
+      <input type="checkbox" id="sync-summary-default" checked>
+      <span>Update <code>admired-designs.md</code> / <code>disliked-designs.md</code> automatically on every save</span>
+    </label>
+  </section>
+
+  <section class="card">
+    <h2>3. Quick-tag chips</h2>
+    <p class="desc">Comma-separated tags shown on the minimal first click in the popup.</p>
+    <input type="text" id="tags-input" class="full-input" placeholder="typography, layout, landing-page, colour, dark-mode, figure, minimal, ui">
+    <div class="action-row">
+      <button type="button" class="primary-btn" id="save-settings-btn">Save Settings</button>
+      <span class="inline-msg" id="settings-msg"></span>
+    </div>
+  </section>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

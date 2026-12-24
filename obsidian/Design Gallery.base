@@ -1,0 +1,164 @@
+filters:
+  and:
+    - 'file.folder == this.file.folder'
+    - 'file.ext == "md"'
+    - not:
+        - 'file.name.startsWith("_")'
+    - not:
+        - 'file.name == "admired-designs.md"'
+    - not:
+        - 'file.name == "disliked-designs.md"'
+
+properties:
+  note.date:
+    displayName: "Date"
+  note.sentiment:
+    displayName: "Reaction"
+  note.category:
+    displayName: "Category"
+  note.what_i_like:
+    displayName: "What I like"
+  note.what_to_borrow:
+    displayName: "What to borrow"
+  note.fonts:
+    displayName: "Fonts"
+  note.colors:
+    displayName: "Colours"
+  note.url:
+    displayName: "Link"
+  note.tags:
+    displayName: "Tags"
+
+views:
+  - type: cards
+    name: "Admired"
+    image: note.screenshot
+    cardSize: 280
+    imageFit: "cover"
+    imageAspectRatio: 0.625
+    filters:
+      and:
+        - 'sentiment == "admired"'
+    sort:
+      - property: date
+        direction: DESC
+    order:
+      - file.name
+      - what_to_borrow
+      - fonts
+      - tags
+
+  - type: cards
+    name: "All Designs"
+    image: note.screenshot
+    cardSize: 280
+    imageFit: "cover"
+    imageAspectRatio: 0.625
+    sort:
+      - property: date
+        direction: DESC
+    order:
+      - file.name
+      - sentiment
+      - what_to_borrow
+      - tags
+
+  - type: cards
+    name: "Text Layouts"
+    image: note.screenshot
+    cardSize: 280
+    imageFit: "cover"
+    imageAspectRatio: 0.625
+    filters:
+      and:
+        - 'category == "text-layout"'
+    sort:
+      - property: date
+        direction: DESC
+    order:
+      - file.name
+      - what_to_borrow
+      - fonts
+
+  - type: cards
+    name: "Landing Pages"
+    image: note.screenshot
+    cardSize: 280
+    imageFit: "cover"
+    imageAspectRatio: 0.625
+    filters:
+      and:
+        - 'category == "landing-page"'
+    sort:
+      - property: date
+        direction: DESC
+    order:
+      - file.name
+      - what_to_borrow
+      - tags
+
+  - type: cards
+    name: "Colour & Texture"
+    image: note.screenshot
+    cardSize: 280
+    imageFit: "cover"
+    imageAspectRatio: 0.625
+    filters:
+      and:
+        - 'category == "colour"'
+    sort:
+      - property: date
+        direction: DESC
+    order:
+      - file.name
+      - what_to_borrow
+      - colors
+
+  - type: cards
+    name: "Figures & Slides"
+    image: note.screenshot
+    cardSize: 280
+    imageFit: "cover"
+    imageAspectRatio: 0.625
+    filters:
+      and:
+        - 'category == "figure"'
+    sort:
+      - property: date
+        direction: DESC
+    order:
+      - file.name
+      - what_to_borrow
+      - tags
+
+  - type: cards
+    name: "Disliked"
+    image: note.screenshot
+    cardSize: 280
+    imageFit: "cover"
+    imageAspectRatio: 0.625
+    filters:
+      and:
+        - 'sentiment == "disliked"'
+    sort:
+      - property: date
+        direction: DESC
+    order:
+      - file.name
+      - what_i_like
+      - what_to_borrow
+
+  - type: table
+    name: "Table"
+    sort:
+      - property: date
+        direction: DESC
+    order:
+      - file.name
+      - date
+      - sentiment
+      - category
+      - what_i_like
+      - what_to_borrow
+      - fonts
+      - url

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Taste Clipper</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main class="popup">
+  <header class="head">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Design Clipper</span>
+    </div>
+    <div class="head-controls">
+      <div class="seg" role="group" aria-label="Admired or disliked">
+        <button type="button" id="btn-admired" class="active-admired" aria-pressed="true">Admired</button>
+        <button type="button" id="btn-disliked" aria-pressed="false">Disliked</button>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle" title="Switch to dark theme" aria-label="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" id="settings-btn" title="Choose Obsidian folder and settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="capture-card" aria-label="Captured page">
+    <div class="thumb-wrap">
+      <img id="shot-img" alt="Page screenshot preview">
+      <div class="thumb-placeholder" id="shot-placeholder">Capturing…</div>
+    </div>
+    <div class="meta">
+      <div class="page-title" id="page-title">Loading page…</div>
+      <div class="page-host" id="page-host"></div>
+      <div class="tokens" id="auto-tokens"></div>
+    </div>
+  </section>
+
+  <section class="tags-section">
+    <div class="section-row">
+      <span class="lbl">Tags</span>
+      <span class="hint" id="swatch-hint">Click a swatch to copy hex</span>
+    </div>
+    <div class="chips" id="tag-chips"></div>
+  </section>
+
+  <button type="button" class="expand-toggle" id="expand-btn" aria-expanded="false" aria-controls="optional-panel">
+    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18l6-6-6-6"/>
+    </svg>
+    <span>Add note, category &amp; custom tags</span>
+  </button>
+
+  <section class="optional-panel" id="optional-panel" hidden>
+    <div class="field">
+      <label class="lbl" for="title-input">Title</label>
+      <input type="text" id="title-input" class="input" placeholder="Design name">
+    </div>
+
+    <div class="field">
+      <span class="lbl">Category</span>
+      <div class="chips" id="category-chips"></div>
+    </div>
+
+    <div class="field">
+      <label class="lbl" for="custom-tag-input">Custom tag</label>
+      <div class="inline-add">
+        <input type="text" id="custom-tag-input" class="input" placeholder="Type tag and press Enter">
+        <button type="button" id="add-tag-btn" class="mini-btn">Add</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="lbl" id="like-label" for="like-input">What I like</label>
+      <input type="text" id="like-input" class="input" placeholder="e.g. calm serif rhythm, clean dark contrast">
+    </div>
+
+    <div class="field">
+      <label class="lbl" id="borrow-label" for="borrow-input">What to borrow</label>
+      <input type="text" id="borrow-input" class="input" placeholder="e.g. Newsreader headings + IBM Plex Mono labels">
+    </div>
+
+    <label class="check-row">
+      <input type="checkbox" id="sync-summary" checked>
+      <span>Also update admired/disliked summary table</span>
+    </label>
+  </section>
+
+  <div class="status-banner" id="status-banner" hidden></div>
+
+  <footer class="foot">
+    <span class="dest" id="dest-label">Pick Obsidian folder in Settings</span>
+    <button type="button" class="save-btn" id="save-btn">Save <kbd>&#8984;&#8629;</kbd></button>
+  </footer>
+</main>
+<script type="module" src="popup.js"></script>
+</body>
+</html>
