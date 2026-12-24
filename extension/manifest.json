@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Design Taste Clipper — Obsidian & AI Agents",
   "version": "1.0.0",
-  "description": "One-click save web designs with screenshots, fonts, and colour palettes straight to your local Obsidian vault and AI agent taste files.",
+  "description": "One-click save web designs (screenshots, fonts, colours, tags) to a local Obsidian Bases gallery and AI agent taste files.",
   "permissions": [
     "activeTab",
     "scripting",
