@@ -2,7 +2,9 @@
 
 One-click Chrome extension for collecting visual designs — screenshots, fonts, colour palettes, and tags — straight into a local **Obsidian** visual card gallery and plain Markdown taste files for your AI coding agents.
 
-Zero accounts. Zero cloud lock-in. Zero Terminal setup. Works on macOS, Windows, and Linux in Chrome, Arc, Brave, and Edge.
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/akejgmhdafkbokckfgmbjejkmdobmnkc)** · Zero accounts · Zero cloud lock-in · Zero Terminal setup · Works on macOS, Windows, and Linux in Chrome, Arc, Brave, and Edge.
+
+![Minimal 1-click capture popup over an editorial webpage](docs/screenshots/screenshot_1_minimal_capture.png)
 
 ## What it does
 
@@ -12,14 +14,23 @@ Zero accounts. Zero cloud lock-in. Zero Terminal setup. Works on macOS, Windows,
 - **AI coding agent taste tables:** optionally keeps `admired-designs.md` and `disliked-designs.md` updated automatically so Claude Code, Cursor, Codex, or Antigravity can read your real visual taste before choosing colours, typography, or layout.
 - **Real-life designs too:** drops `_Template - Real-Life Design.md` beside the gallery so photos of book covers, posters, or slides from your phone (via Obsidian Sync) appear in the exact same visual board.
 
-## Install from GitHub (30 seconds)
+![Expanded dark-mode popup for recording what to borrow or avoid](docs/screenshots/screenshot_2_expanded_dark.png)
+
+![Built-in Obsidian Bases card gallery alongside admired-designs.md](docs/screenshots/screenshot_3_obsidian_bases.png)
+
+## Install (1 click)
+
+1. Install **[Design Taste Clipper on the Chrome Web Store](https://chromewebstore.google.com/detail/akejgmhdafkbokckfgmbjejkmdobmnkc)**.
+2. The Setup tab opens automatically: click **Choose Obsidian folder…** and pick your Obsidian vault (or any subfolder inside it).
+3. Pin **Design Taste Clipper** to your toolbar and clip any webpage.
+
+## Install from source (Developer Mode)
 
 1. Download or clone this repository.
 2. Open Chrome and go to `chrome://extensions`.
 3. Turn on **Developer mode** (top-right switch).
 4. Click **Load unpacked** and choose the `extension/` folder.
-5. The Setup tab opens automatically: click **Choose Obsidian folder…** and pick your Obsidian vault (or any subfolder inside it).
-6. Pin **Design Taste Clipper** to your toolbar and clip any webpage.
+5. Pick your Obsidian folder on the Setup tab that opens automatically.
 
 ## How to let AI coding agents read your taste
 
